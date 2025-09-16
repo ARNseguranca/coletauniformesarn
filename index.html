@@ -171,11 +171,12 @@
       const data = Object.fromEntries(formData.entries());
       const body = new URLSearchParams(data);
 
-      const key = data.nome_completo.trim().toLowerCase() + "_" + data.area;
-      if (localStorage.getItem(key)) {
-        alert("Este colaborador já enviou a resposta para esta área.");
-        return;
-      }
+      const key = data.nome_completo.trim().toLowerCase();
+if (localStorage.getItem(key)) {
+  alert("Este colaborador já enviou uma resposta.");
+  return;
+}
+
 
       try {
         const res = await fetch(scriptURL, { method: "POST", body: body });
@@ -192,3 +193,4 @@
   </script>
 </body>
 </html>
+
